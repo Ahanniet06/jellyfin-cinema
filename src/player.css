@@ -1,4 +1,4 @@
-/* Cinema 2.0.1.0 — only style native controls. No script, no media event hooks.
+/* Cinema 2.0.2.0 — only style native controls. No script, no media event hooks.
    Compatibility gate: unsupported selector or missing native structure = native appearance. */
 @supports selector(:has(*)) {
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause){--cinema-accent:#e50914}
@@ -21,7 +21,7 @@
 @media(prefers-reduced-motion:reduce){#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols,#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .buttons button{transition:none !important}#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .buttons button{transform:none !important}}
 
 /* Cinema visual identity: preserve the native DOM, hide classes and hit areas. */
-#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause){--cinema-version:2.0.1}
+#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause){--cinema-version:2.0.2}
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols{background:linear-gradient(to top,rgba(0,0,0,.98),rgba(0,0,0,.83) 30%,rgba(0,0,0,.40) 66%,transparent) !important;padding-top:clamp(3rem,15vh,9rem) !important;padding-bottom:max(1rem,env(safe-area-inset-bottom)) !important}
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .osdControls{padding-inline:clamp(.65rem,3vw,3rem) !important}
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .osdTitle{font-size:clamp(1.05rem,2.1vw,1.8rem) !important;line-height:1.25;color:#fff !important;max-width:100%;overflow-wrap:anywhere}
