@@ -1,0 +1,89 @@
+name: Build, verify and publish Jellyfin plugin
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'tests/**', '.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cinema-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: 1.0.0.0
+      ABI: 12.4.0.0
+      JELLYFIN_VERSION: '12.4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Check test syntax and compile
+        run: |
+          node --check tests/player-smoke.cjs
+          dotnet build src/Jellyfin.Plugin.Cinema.csproj -c Release -o build
+      - name: Install browsers and generate local movie
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium webkit
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          mkdir -p media
+          ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc2=size=640x360:rate=24 -f lavfi -i sine=frequency=440:sample_rate=48000 -t 90 -c:v libx264 -pix_fmt yuv420p -preset ultrafast -c:a aac -movflags +faststart "media/Cinema Test (2026).mp4"
+      - name: Test real video in Jellyfin
+        run: |
+          mkdir -p smoke-config/plugins/Cinema_1.0.0.0
+          cp build/Jellyfin.Plugin.Cinema.dll smoke-config/plugins/Cinema_1.0.0.0/
+          docker run -d --name jellyfin-cinema-smoke -p 127.0.0.1:18096:8096 -v "$PWD/smoke-config:/config" -v "$PWD/media:/media:ro" "jellyfin/jellyfin:$JELLYFIN_VERSION"
+          trap 'docker logs jellyfin-cinema-smoke; docker rm -f jellyfin-cinema-smoke' EXIT
+          base=http://127.0.0.1:18096
+          for i in {1..90}; do
+            if [ "$(curl -fsS "$base/health" 2>/dev/null || true)" = "Healthy" ]; then break; fi
+            sleep 2
+          done
+          test "$(curl -fsS "$base/health")" = "Healthy"
+          docker logs jellyfin-cinema-smoke 2>&1 | grep -F "Loaded plugin: Cinema"
+          curl -fsS "$base/web/index.html" -o /tmp/cinema-index.html
+          grep -F 'Cinema/PlayerStyle' /tmp/cinema-index.html
+          curl -fsS "$base/Cinema/PlayerStyle" -o /tmp/cinema.css
+          cmp src/player.css /tmp/cinema.css
+          node tests/player-smoke.cjs "$base"
+      - name: Package verified plugin
+        run: |
+          mkdir -p dist
+          zip -j "dist/Jellyfin.Plugin.Cinema_${VERSION}.zip" build/Jellyfin.Plugin.Cinema.dll
+      - name: Publish release and repository manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          asset="Jellyfin.Plugin.Cinema_${VERSION}.zip"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "dist/$asset" --clobber
+          else
+            gh release create "$tag" "dist/$asset" --target "$GITHUB_SHA" --title "Cinema $VERSION" --notes 'Netflix-inspired native player styling.'
+          fi
+          python3 - <<'PY'
+          import os, hashlib, json, datetime, pathlib
+          v=os.environ['VERSION']; asset=f'Jellyfin.Plugin.Cinema_{v}.zip'
+          package=pathlib.Path('dist',asset)
+          manifest=[{'guid':'be8d6a52-4d38-4698-ace7-f238ff8b38f5','name':'Cinema','description':'Netflix-inspired styling of native Jellyfin Web controls.','overview':'Cinema player theme without replacing playback.','owner':os.environ['GITHUB_REPOSITORY_OWNER'],'category':'General','versions':[{'version':v,'targetAbi':os.environ['ABI'],'sourceUrl':f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/v{v}/{asset}",'checksum':hashlib.md5(package.read_bytes()).hexdigest(),'timestamp':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'changelog':'Initial native player CSS theme with real-video integration tests.'}]}]
+          previous=json.loads(pathlib.Path('manifest.json').read_text())
+          if previous:
+              manifest[0]['versions'] += [entry for entry in previous[0].get('versions',[]) if entry['version']!=v]
+          pathlib.Path('manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish Cinema plugin manifest'
+            git push origin HEAD:main
+          fi

@@ -1,3 +1,9 @@
 # Jellyfin Cinema
 
-Netflix-inspired styling of Jellyfin Web's native playback controls. No replacement video element, no second overlay, no playback interception. First version targets Jellyfin 12.4; CI must pass before publication.
+Netflix-inspired theme for native Jellyfin Web playback controls. Adds a local stylesheet link to HTML; no client JavaScript, second overlay, duplicate buttons, playback hooks or changes to original web files.
+
+First version: red native progress bar, monochrome native icons, dark gradient, responsive spacing and subtle button feedback. Keeps native control order, visibility, keyboard shortcuts and media logic. Unknown OSD structure or unsupported :has selector falls back to original styling. Not an exact Netflix replica.
+
+Install after successful CI publication using https://raw.githubusercontent.com/Ahanniet06/jellyfin-cinema/main/manifest.json. Disable/uninstall and restart to remove.
+
+CI builds the plugin, generates a real H.264/AAC test movie, scans it into Jellyfin 12.4, and verifies playback, pause, seek, unchanged video and button identities, responsive layout and fullscreen where available in Chromium. WebKit stylesheet loading is also tested. Physical iOS/Android, native clients, subtitle/audio changes, forced transcoding and simultaneous use with ElegantFin, Featured and Top 10 remain unverified. Publication only after tests pass.
