@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "1.1.0.0",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/Ahanniet06/jellyfin-cinema/releases/download/v1.1.0.0/Jellyfin.Plugin.Cinema_1.1.0.0.zip",
+        "checksum": "c4413841a9177314961ed93f8ecd4167",
+        "timestamp": "2026-12-12T20:16:00Z",
+        "changelog": "Distinct Cinema styling with vector icons, centered title and a thicker red timeline; native playback retained."
+      },
+      {
         "version": "1.0.0.0",
         "targetAbi": "12.4.0.0",
         "sourceUrl": "https://github.com/Ahanniet06/jellyfin-cinema/releases/download/v1.0.0.0/Jellyfin.Plugin.Cinema_1.0.0.0.zip",
