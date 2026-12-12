@@ -1,4 +1,4 @@
-/* Cinema 2.0.2.0 — only style native controls. No script, no media event hooks.
+/* Cinema 2.0.3.0 — only style native controls. No script, no media event hooks.
    Compatibility gate: unsupported selector or missing native structure = native appearance. */
 @supports selector(:has(*)) {
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause){--cinema-accent:#e50914}
@@ -21,7 +21,7 @@
 @media(prefers-reduced-motion:reduce){#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols,#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .buttons button{transition:none !important}#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .buttons button{transform:none !important}}
 
 /* Cinema visual identity: preserve the native DOM, hide classes and hit areas. */
-#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause){--cinema-version:2.0.2}
+#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause){--cinema-version:2.0.3}
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols{background:linear-gradient(to top,rgba(0,0,0,.98),rgba(0,0,0,.83) 30%,rgba(0,0,0,.40) 66%,transparent) !important;padding-top:clamp(3rem,15vh,9rem) !important;padding-bottom:max(1rem,env(safe-area-inset-bottom)) !important}
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .osdControls{padding-inline:clamp(.65rem,3vw,3rem) !important}
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .osdTitle{font-size:clamp(1.05rem,2.1vw,1.8rem) !important;line-height:1.25;color:#fff !important;max-width:100%;overflow-wrap:anywhere}
@@ -98,8 +98,6 @@
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .sliderContainer:has(.osdPositionSlider):focus-within .mdl-slider-background-flex{transform:scaleY(1.7)}
 @media(hover:hover) and (pointer:fine){
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .sliderContainer:has(.osdPositionSlider):hover .mdl-slider-background-flex{transform:scaleY(1.7)}
-#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .sliderContainer:has(.osdPositionSlider):hover .osdPositionSlider::-webkit-slider-thumb{transform:scale(1.24)}
-#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .sliderContainer:has(.osdPositionSlider):hover .osdPositionSlider::-moz-range-thumb{transform:scale(1.24)}
 }
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .buttons button{background:transparent !important;box-shadow:none !important;transition:transform .16s ease,background-color .16s ease !important}
 @media(hover:hover) and (pointer:fine){
@@ -110,7 +108,7 @@
    Only move the title on sufficiently large displays, and keep status and
    secondary metadata in their original flow. */
 @media(min-width:1000px) and (min-height:550px){
-#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .osdMainTextContainer:not(:has(.osdMediaStatus:not(.hide))) .osdTitle{
+#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .osdMainTextContainer .osdTitle{
 position:fixed;top:max(4.5rem,calc(env(safe-area-inset-top) + 3.75rem));inset-inline-start:max(3rem,env(safe-area-inset-left));width:min(65vw,54rem);max-height:3.9em;overflow:hidden;pointer-events:none;
 }
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .buttons{gap:.65rem !important;padding-top:.85rem !important}
@@ -141,4 +139,19 @@ position:fixed;top:max(4.5rem,calc(env(safe-area-inset-top) + 3.75rem));inset-in
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .btnPip .material-icons.picture_in_picture_alt::before{content:none !important}
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .btnAirPlay .material-icons.airplay{display:inline-block !important;width:clamp(1.5rem,2.3vw,2rem) !important;height:clamp(1.5rem,2.3vw,2rem) !important;font-size:0 !important;line-height:0 !important;flex-shrink:0;background-color:currentColor !important;color:inherit !important;text-shadow:none !important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8%2017H3V4h18v13h-5%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22m12%2013%206%208H6z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat !important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8%2017H3V4h18v13h-5%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22m12%2013%206%208H6z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat !important;vertical-align:middle;pointer-events:none}
 #videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .btnAirPlay .material-icons.airplay::before{content:none !important}
+
+/* Stabilize the real seek control. Animate only the decorative track, never its input or container. */
+#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .sliderContainer:has(.osdPositionSlider){min-width:0}
+#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .sliderContainer:has(.osdPositionSlider) .mdl-slider-background-flex{pointer-events:none}
+#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .osdPositionSlider{transform:none !important}
+#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .osdPositionSlider::-webkit-slider-thumb{transform:none !important;transition:none !important}
+#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .osdPositionSlider::-moz-range-thumb{transform:none !important;transition:none !important}
+#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .osdPositionText,#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .osdDurationText{font-variant-numeric:tabular-nums;min-inline-size:6ch;flex-shrink:0}
+#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .osdDurationText{justify-content:flex-end}
+@media(min-width:1000px) and (min-height:550px){
+#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .osdMainTextContainer{min-height:1.75rem;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){
+#videoOsdPage:has(.videoOsdBottom-maincontrols .osdPositionSlider):has(.videoOsdBottom-maincontrols .btnPause) .videoOsdBottom-maincontrols .sliderContainer:has(.osdPositionSlider) .mdl-slider-background-flex{transition:none !important;transform:none !important}
+}
 }
