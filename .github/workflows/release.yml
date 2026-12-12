@@ -13,7 +13,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      VERSION: 1.1.0.0
+      VERSION: 2.0.0.0
       ABI: 12.4.0.0
       JELLYFIN_VERSION: '12.4'
     steps:
@@ -38,8 +38,8 @@ jobs:
           ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc2=size=640x360:rate=24 -f lavfi -i sine=frequency=440:sample_rate=48000 -t 90 -c:v libx264 -pix_fmt yuv420p -preset ultrafast -c:a aac -movflags +faststart "media/Cinema Test (2026).mp4"
       - name: Test real video in Jellyfin
         run: |
-          mkdir -p smoke-config/plugins/Cinema_1.1.0.0
-          cp build/Jellyfin.Plugin.Cinema.dll smoke-config/plugins/Cinema_1.1.0.0/
+          mkdir -p smoke-config/plugins/Cinema_2.0.0.0
+          cp build/Jellyfin.Plugin.Cinema.dll smoke-config/plugins/Cinema_2.0.0.0/
           docker run -d --name jellyfin-cinema-smoke -p 127.0.0.1:18096:8096 -v "$PWD/smoke-config:/config" -v "$PWD/media:/media:ro" "jellyfin/jellyfin:$JELLYFIN_VERSION"
           trap 'docker logs jellyfin-cinema-smoke; docker rm -f jellyfin-cinema-smoke' EXIT
           base=http://127.0.0.1:18096
@@ -81,7 +81,7 @@ jobs:
           import os, hashlib, json, datetime, pathlib
           v=os.environ['VERSION']; asset=f'Jellyfin.Plugin.Cinema_{v}.zip'
           package=pathlib.Path('dist',asset)
-          manifest=[{'guid':'be8d6a52-4d38-4698-ace7-f238ff8b38f5','name':'Cinema','description':'Netflix-inspired styling of native Jellyfin Web controls.','overview':'Cinema player theme without replacing playback.','owner':os.environ['GITHUB_REPOSITORY_OWNER'],'category':'General','versions':[{'version':v,'targetAbi':os.environ['ABI'],'sourceUrl':f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/v{v}/{asset}",'checksum':hashlib.md5(package.read_bytes()).hexdigest(),'timestamp':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'changelog':'Distinct Cinema styling with vector icons, centered title and a thicker red timeline; native playback retained.'}]}]
+          manifest=[{'guid':'be8d6a52-4d38-4698-ace7-f238ff8b38f5','name':'Cinema','description':'Netflix-inspired styling of native Jellyfin Web controls.','overview':'Cinema player theme without replacing playback.','owner':os.environ['GITHUB_REPOSITORY_OWNER'],'category':'General','versions':[{'version':v,'targetAbi':os.environ['ABI'],'sourceUrl':f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/v{v}/{asset}",'checksum':hashlib.md5(package.read_bytes()).hexdigest(),'timestamp':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'changelog':'Netflix-inspired upper-left desktop title, responsive expanding timeline, stronger control hierarchy and additional SVG icons.'}]}]
           previous=json.loads(pathlib.Path('manifest.json').read_text())
           if previous:
               manifest[0]['versions'] += [entry for entry in previous[0].get('versions',[]) if entry['version']!=v]
