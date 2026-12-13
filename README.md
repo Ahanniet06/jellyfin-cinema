@@ -7,3 +7,7 @@ Version 2.0.3: stable title and time-label layout, no thumb scaling, track-only 
 Install after successful CI publication using https://raw.githubusercontent.com/Ahanniet06/jellyfin-cinema/main/manifest.json. Disable/uninstall and restart to remove.
 
 CI builds the plugin, generates a real H.264/AAC test movie, scans it into Jellyfin 12.4, and verifies playback, pause, seek, unchanged video and button identities, responsive layout and fullscreen where available in Chromium. WebKit stylesheet loading is also tested. Physical iOS/Android, native clients, subtitle/audio changes, forced transcoding and simultaneous use with ElegantFin, Featured and Top 10 remain unverified. Versions 1.0.0 and 1.1.0 passed CI; version 2.0.3 must pass the new real-player visual and functional checks before publication. Publication only after tests pass.
+
+## Plugin artwork (2.0.4.0)
+
+Uniflix suite artwork is built from `src/plugin.svg`, rendered to a 900×600 PNG, included in the ZIP and advertised by the repository manifest's `imageUrl`. The plugin's GUID and functionality are unchanged.
